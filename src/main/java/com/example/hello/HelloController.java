@@ -11,4 +11,14 @@ public class HelloController {
     public String hello() {
         return "Hello";
     }
+
+    @GetMapping(value = "/good-morning", produces = MediaType.TEXT_PLAIN_VALUE + ";charset=UTF-8")
+    public String goodMorning() {
+        return "Good Morning";
+    }
+
+    @GetMapping(value = "/good-bye", produces = MediaType.TEXT_PLAIN_VALUE + ";charset=UTF-8")
+    public String goodBye() {
+        return "Good Bye";
+    }
 }
