@@ -24,4 +24,20 @@ class HelloControllerTest {
             .andExpect(content().contentType("text/plain;charset=UTF-8"))
             .andExpect(content().string("Hello"));
     }
+
+    @Test
+    void goodMorningEndpointReturnsPlainTextGoodMorning() throws Exception {
+        mockMvc.perform(get("/good-morning"))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType("text/plain;charset=UTF-8"))
+            .andExpect(content().string("Good Morning"));
+    }
+
+    @Test
+    void goodByeEndpointReturnsPlainTextGoodBye() throws Exception {
+        mockMvc.perform(get("/good-bye"))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType("text/plain;charset=UTF-8"))
+            .andExpect(content().string("Good Bye"));
+    }
 }
